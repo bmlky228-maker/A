@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+  <meta charset="UTF-8">
+  <title>ملاحظات وتحاضير وأشياء مهمة</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f9f9f9;
+      direction: rtl;
+      text-align: right;
+      padding: 20px;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #2196F3;
+      color: white;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #1976D2;
+    }
+
+    .alert {
+      color: yellow;
+      font-size: 20px;
+      margin-left: 10px;
+    }
+
+    .content {
+      display: none;
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-right: 5px solid #2196F3;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>📚 محتوى الأسبوع الدراسي</h2>
+
+    <button class="btn" onclick="toggleContent('note')">
+      ملاحظات <span id="alert-note" class="alert">⚠️</span>
+    </button>
+    <div id="note" class="content">
+      <P>اريد اكول شي مهمه كلش هاي موقع عباره عن برنامج يعني شي الي اكولن كلهه بل برنامج يعني مااراسل بل تلكرام تمام
+      </P>
+    </div>
+
+    <button class="btn" onclick="toggleContent('prep')">
+      تحاضير <span id="alert-prep" class="alert">⚠️</span>
+    </button>
+    <div id="prep" class="content">
+    </div>
+
+    <button class="btn" onclick="toggleContent('important')">
+      أشياء مهمة <span id="alert-important" class="alert">⚠️</span>
+    </button>
+    <div id="important" class="content">
+    </div>
+  </div>
+
+  <script>
+    function toggleContent(id) {
+      const content = document.getElementById(id);
+      const alert = document.getElementById('alert-' + id);
+      content.style.display = content.style.display === 'block' ? 'none' : 'block';
+      alert.style.display = 'none'; // يخفي التنبيه بعد ما يضغط الطالب
+    }
+  </script>
+</body>
+
+</html>
